@@ -29,20 +29,20 @@ const schema = z.object({
   STORAGE_BUCKET: z.string().default("blakfile-dev"),
   STORAGE_ACCESS_KEY_ID: z.string().optional(),
   STORAGE_SECRET_ACCESS_KEY: z.string().optional(),
-  STORAGE_FORCE_PATH_STYLE: bool.default("true"),
+  STORAGE_FORCE_PATH_STYLE: bool.default(true),
   STORAGE_SIGNED_URL_TTL: z.coerce.number().int().positive().max(3600).default(120),
 
   KMS_DRIVER: z.enum(["local", "aws-kms", "azure-kv", "gcp-kms", "vault"]).default("local"),
   KMS_LOCAL_MASTER_KEY: z.string().min(16).optional(),
 
-  AI_ENABLED: bool.default("false"),
+  AI_ENABLED: bool.default(false),
   AI_DRIVER: z
     .enum(["ollama", "openai", "azure-openai", "anthropic", "google", "bedrock", "disabled"])
     .default("ollama"),
   AI_BASE_URL: z.string().url().optional(),
   AI_EMBEDDING_MODEL: z.string().default("nomic-embed-text"),
   AI_CHAT_MODEL: z.string().default("llama3.1"),
-  AI_ALLOW_HOSTED_PROVIDERS: bool.default("false"),
+  AI_ALLOW_HOSTED_PROVIDERS: bool.default(false),
 
   MALWARE_DRIVER: z.enum(["clamav", "none", "vendor"]).default("clamav"),
   CLAMAV_HOST: z.string().default("localhost"),
