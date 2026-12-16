@@ -22,6 +22,13 @@
       "when": 1783923342777,
       "tag": "0002_dizzy_centennial",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797456843081,
+      "tag": "0003_red_doorman",
+      "breakpoints": true
     }
   ]
 }
