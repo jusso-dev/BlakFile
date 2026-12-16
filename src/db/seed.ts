@@ -114,7 +114,7 @@ async function seedOrg(input: {
     await db.insert(schema.accounts).values({
       userId,
       providerId: "credential",
-      accountId: p.email.toLowerCase(),
+      accountId: userId,
       password: await hashPassword(demoPassword),
     });
     await db.insert(schema.organisationMembers).values({

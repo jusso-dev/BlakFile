@@ -62,6 +62,10 @@ export const accounts = pgTable(
     password: text("password"), // hashed; null for federated providers
     accessToken: text("access_token"),
     refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: timestamp("access_token_expires_at", { withTimezone: true }),
+    refreshTokenExpiresAt: timestamp("refresh_token_expires_at", { withTimezone: true }),
+    scope: text("scope"),
     ...timestamps,
   },
   (t) => [
@@ -140,4 +144,17 @@ export const trustedDevices = pgTable(
     ...timestamps,
   },
   (t) => [index().on(t.userId)],
+);
+
+/** Better Auth email/token verification records. */
+export const verifications = pgTable(
+  "verifications",
+  {
+    id: pk(),
+    identifier: text("identifier").notNull(),
+    value: text("value").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    ...timestamps,
+  },
+  (t) => [index().on(t.identifier)],
 );
